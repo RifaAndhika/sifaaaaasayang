@@ -17,12 +17,13 @@ const CONFIG = {
   totalBintang: 16,
 
   // Pertanyaan utama di bagian konfesi
-  pertanyaan: "boleh gak, mulai sekarang aku sayang kamu secara resmi?",
+  pertanyaan:
+    " boleh gak, mulai sekarang aku sayang kamu secara resmi? kaya bilang SAYANGG GITUU...",
 
   // Judul & isi popup setelah menjawab "iya"
   popupTitle: "akhirnya!",
   popupText:
-    'makasih udah mau baca sampe sini, apalagi udah jawab "iya". semoga ini jadi awal cerita yang lebih seru dari sekadar chat malem-malem. 🤍',
+    'makasih udah mau baca sampe sini, apalagi udah jawab "iya". semoga ini bisaa nambah mood kamu, seneng banget bisa ngobrol banyak hal sama kamu 🤍',
 
   // Path file musik. Taruh file mp3 kamu di folder assets/ lalu ganti namanya di sini.
   // Pastikan kamu punya hak pakai lagu tsb (lagu sendiri / royalty-free / lisensi yang sah).
