@@ -1,140 +1,203 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
-<title>untuk kamu 🌙</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0"
+    />
+    <title>untuk kamu 🌙</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Quicksand:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- background layers -->
+    <div class="bg-stars" id="bgStars"></div>
+    <div class="bg-glow"></div>
 
-  <!-- background layers -->
-  <div class="bg-stars" id="bgStars"></div>
-  <div class="bg-glow"></div>
+    <!-- music player -->
+    <audio id="bgMusic" loop preload="none">
+      <source src="assets/song.mp3" type="audio/mpeg" />
+    </audio>
+    <button
+      class="music-toggle"
+      id="musicToggle"
+      aria-label="Putar musik"
+      data-playing="false"
+    >
+      <span class="music-bars"><i></i><i></i><i></i></span>
+      <span class="music-label">musik</span>
+    </button>
 
-  <!-- music player -->
-  <audio id="bgMusic" loop preload="none">
-    <source src="assets/song.mp3" type="audio/mpeg">
-  </audio>
-  <button class="music-toggle" id="musicToggle" aria-label="Putar musik" data-playing="false">
-    <span class="music-bars"><i></i><i></i><i></i></span>
-    <span class="music-label">musik</span>
-  </button>
-
-  <!-- ============ SCENE 1 — GERBANG ============ -->
-  <section class="scene scene-gate" id="scene-gate">
-    <div class="gate-content">
-      <p class="eyebrow">sebuah persembahan kecil, untuk seseorang yang besar artinya</p>
-      <h1 class="gate-title">buat <span id="namaDia">kamu</span>,<br>yang sering muncul di kepalaku</h1>
-      <p class="gate-sub" id="gateSub"></p>
-      <button class="btn btn-primary" id="btnMasuk">
-        <span>buka pelan-pelan</span>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </button>
-      <p class="gate-hint">psst, pasang headset biar makin berasa 🎧</p>
-    </div>
-  </section>
-
-  <!-- ============ SCENE 2 — CERITA ============ -->
-  <section class="scene scene-story" id="scene-story">
-    <div class="section-head">
-      <span class="eyebrow">bab satu</span>
-      <h2>hal-hal kecil yang aku simpen diem-diem</h2>
-      <p class="section-desc">gak semua perasaan harus diomongin langsung, tapi ini beberapa yang akhirnya aku beraniin buat ditulis.</p>
-    </div>
-
-    <div class="story-track" id="storyTrack">
-      <article class="story-card">
-        <span class="story-icon">☁️</span>
-        <h3>awal mula</h3>
-        <p>awalnya biasa aja. terus entah kenapa, chat darimu selalu berhasil bikin hari yang capek jadi kerasa ringan.</p>
-      </article>
-      <article class="story-card">
-        <span class="story-icon">✨</span>
-        <h3>kebiasaan baru</h3>
-        <p>tanpa sadar aku jadi sering ngecek hp, bukan buat notif lain, tapi buat liat ada pesan darimu apa nggak.</p>
-      </article>
-      <article class="story-card">
-        <span class="story-icon">🌙</span>
-        <h3>malem-malem</h3>
-        <p>banyak draft chat yang gak jadi aku kirim. bukan karena gak penting, tapi karena aku takut kamu mikirnya beda.</p>
-      </article>
-      <article class="story-card">
-        <span class="story-icon">🎧</span>
-        <h3>playlist</h3>
-        <p>ada beberapa lagu yang sekarang otomatis ngingetin aku ke kamu. termasuk yang lagi muter di halaman ini.</p>
-      </article>
-    </div>
-  </section>
-
-  <!-- ============ SCENE 3 — MINI GAME: LOVE METER ============ -->
-  <section class="scene scene-game" id="scene-game">
-    <div class="section-head">
-      <span class="eyebrow">bab dua · interaktif dikit gapapa ya</span>
-      <h2>kumpulin bintang dulu, baru boleh lanjut</h2>
-      <p class="section-desc">klik / tap bintang yang muncul buat ngisi "meteran rasa" di bawah. kalau udah penuh, ada halaman terakhir yang nunggu.</p>
-    </div>
-
-    <div class="game-wrap">
-      <div class="game-stage" id="gameStage">
-        <!-- floating stars/hearts injected by JS -->
-      </div>
-
-      <div class="meter-box">
-        <div class="meter-ring-wrap">
-          <svg class="meter-ring" viewBox="0 0 140 140">
-            <circle class="meter-ring-bg" cx="70" cy="70" r="60"></circle>
-            <circle class="meter-ring-fill" id="meterRingFill" cx="70" cy="70" r="60"></circle>
+    <!-- ============ SCENE 1 — GERBANG ============ -->
+    <section class="scene scene-gate" id="scene-gate">
+      <div class="gate-content">
+        <p class="eyebrow">
+          sebuah persembahan kecil, untuk seseorang yang besar artinya
+        </p>
+        <h1 class="gate-title">
+          buat <span id="namaDia">sifaaaa</span>,<br />yang akhir-akhir ini
+          bikin kepikiran
+        </h1>
+        <p class="gate-sub" id="gateSub"></p>
+        <button class="btn btn-primary" id="btnMasuk">
+          <span>buka pelan-pelan</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <path
+              d="M5 12h14M13 6l6 6-6 6"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
           </svg>
-          <div class="meter-percent" id="meterPercent">0%</div>
+        </button>
+        <p class="gate-hint">pssttt, pasang headset biar makin berasa 🎧</p>
+      </div>
+    </section>
+
+    <!-- ============ SCENE 2 — CERITA ============ -->
+    <section class="scene scene-story" id="scene-story">
+      <div class="section-head">
+        <span class="eyebrow">bab satu</span>
+        <h2>hal-hal kecil yang aku simpen diem-diem</h2>
+        <p class="section-desc">
+          gak semua perasaan harus diomongin langsung, tapi ini beberapa yang
+          akhirnya aku beraniin buat ditulis.
+        </p>
+      </div>
+
+      <div class="story-track" id="storyTrack">
+        <article class="story-card">
+          <span class="story-icon">☁️</span>
+          <h3>awal mula</h3>
+          <p>
+            awalnya biasa aja. terus entah kenapa, waktu kita ngobrol selalu
+            berhasil bikin hari yang capek jadi kerasa ringan.
+          </p>
+        </article>
+        <article class="story-card">
+          <span class="story-icon">✨</span>
+          <h3>kebiasaan baru</h3>
+          <p>
+            tanpa sadar aku jadi sering ngecek hp, bukan buat notif lain, tapi
+            buat liat ada pesan dari kamu apa nggak.
+          </p>
+        </article>
+        <article class="story-card">
+          <span class="story-icon">🌙</span>
+          <h3>malem-malem</h3>
+          <p>
+            banyak draft chat yang gak jadi aku kirim. bukan karena gak penting,
+            tapi karena aku takut kamu mikirnya beda.
+          </p>
+        </article>
+        <article class="story-card">
+          <span class="story-icon">🎧</span>
+          <h3>playlist</h3>
+          <p>
+            kalo ngomongin nyimpen lagu diseseorang, kaya backsound yang lagi
+            diputer ini bakal ngingetin kamu truss.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ SCENE 3 — MINI GAME: LOVE METER ============ -->
+    <section class="scene scene-game" id="scene-game">
+      <div class="section-head">
+        <span class="eyebrow">bab dua · interaktif dikit gapapa ya</span>
+        <h2>kumpulin bintang dulu, baru boleh lanjut</h2>
+        <p class="section-desc">
+          klik / tap bintang yang muncul buat ngisi "meteran rasa" di bawah.
+          kalau udah penuh, ada halaman terakhir yang nunggu.
+        </p>
+      </div>
+
+      <div class="game-wrap">
+        <div class="game-stage" id="gameStage">
+          <!-- floating stars/hearts injected by JS -->
         </div>
-        <p class="meter-label" id="meterLabel">baru mulai nih...</p>
+
+        <div class="meter-box">
+          <div class="meter-ring-wrap">
+            <svg class="meter-ring" viewBox="0 0 140 140">
+              <circle class="meter-ring-bg" cx="70" cy="70" r="60"></circle>
+              <circle
+                class="meter-ring-fill"
+                id="meterRingFill"
+                cx="70"
+                cy="70"
+                r="60"
+              ></circle>
+            </svg>
+            <div class="meter-percent" id="meterPercent">0%</div>
+          </div>
+          <p class="meter-label" id="meterLabel">baru mulai nih...</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SCENE 4 — KONFESI ============ -->
+    <section class="scene scene-confess" id="scene-confess">
+      <div class="confess-card">
+        <span class="eyebrow"
+          >bab terakhir · yang paling bisa dibilang freak hehehe</span
+        >
+        <h2 class="confess-title">jadi gini...</h2>
+        <p class="confess-text">
+          aku bukan tipe yang jago ngerangkai kata romantis, tapi aku cukup
+          yakin sama satu hal: aku sayang kamu, dan pengen itu bukan cuma jadi
+          rahasia lagi.
+        </p>
+        <p class="confess-question" id="confessQuestion">
+          boleh gak, mulai sekarang aku sayang kamu secara resmi? kaya bilang
+          SAYANGG GITUU...
+        </p>
+
+        <div class="confess-actions" id="confessActions">
+          <button class="btn btn-yes" id="btnYa">iya, boleh 🤍</button>
+          <button class="btn btn-no" id="btnTidak">nggak dulu deh</button>
+        </div>
+        <p class="confess-note" id="confessNote">
+          *tombol satunya agak susah dipegang, mohon dimaklumi 😅
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ POPUP ============ -->
+    <div class="overlay" id="overlay">
+      <div class="popup" id="popup">
+        <button class="popup-close" id="popupClose" aria-label="Tutup">
+          ✕
+        </button>
+        <div class="popup-hearts" id="popupHearts"></div>
+        <span class="popup-icon">💌</span>
+        <h3 class="popup-title">akhirnya!</h3>
+        <p class="popup-text">
+          makasih udah mau baca sampe sini, apalagi udah jawab "iya". semoga ini
+          jadi awal cerita yang lebih seru dari sekadar chat/ngobrol
+          malem-malem. 🤍
+        </p>
+        <button class="btn btn-primary popup-btn" id="popupOk">
+          makasih ya 🌙
+        </button>
       </div>
     </div>
-  </section>
 
-  <!-- ============ SCENE 4 — KONFESI ============ -->
-  <section class="scene scene-confess" id="scene-confess">
-    <div class="confess-card">
-      <span class="eyebrow">bab terakhir · yang paling deg-degan</span>
-      <h2 class="confess-title">jadi gini...</h2>
-      <p class="confess-text">
-        aku bukan tipe yang jago ngerangkai kata romantis, tapi aku cukup yakin sama satu hal:
-        aku sayang kamu, dan pengen itu bukan cuma jadi rahasia lagi.
+    <footer class="site-footer">
+      <p>
+        jujur ini dibantu ai, tapi gapapa aku benerin dikit biar keliatan lucuu,
+        MISS U 🤍<span id="tahun"></span>
       </p>
-      <p class="confess-question" id="confessQuestion">boleh gak, mulai sekarang aku sayang kamu secara resmi?</p>
+    </footer>
 
-      <div class="confess-actions" id="confessActions">
-        <button class="btn btn-yes" id="btnYa">iya, boleh 🤍</button>
-        <button class="btn btn-no" id="btnTidak">nggak dulu deh</button>
-      </div>
-      <p class="confess-note" id="confessNote">*tombol satunya agak susah dipegang, mohon dimaklumi 😅</p>
-    </div>
-  </section>
-
-  <!-- ============ POPUP ============ -->
-  <div class="overlay" id="overlay">
-    <div class="popup" id="popup">
-      <button class="popup-close" id="popupClose" aria-label="Tutup">✕</button>
-      <div class="popup-hearts" id="popupHearts"></div>
-      <span class="popup-icon">💌</span>
-      <h3 class="popup-title">akhirnya!</h3>
-      <p class="popup-text">
-        makasih udah mau baca sampe sini, apalagi udah jawab "iya".
-        semoga ini jadi awal cerita yang lebih seru dari sekadar chat malem-malem. 🤍
-      </p>
-      <button class="btn btn-primary popup-btn" id="popupOk">makasih ya 🌙</button>
-    </div>
-  </div>
-
-  <footer class="site-footer">
-    <p>dibuat dengan sepenuh hati, satu baris kode satu waktu · <span id="tahun"></span></p>
-  </footer>
-
-  <script src="config.js"></script>
-  <script src="script.js"></script>
-</body>
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+  </body>
 </html>
