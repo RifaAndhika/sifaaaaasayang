@@ -7,7 +7,7 @@
 
 const CONFIG = {
   // Nama orang yang kamu suka (muncul di judul halaman pertama)
-  namaDia: "kamu",
+  namaDia: "sifaaaa<3",
 
   // Kalimat pembuka kecil di bawah judul (boleh dikosongin "")
   gateSub:
